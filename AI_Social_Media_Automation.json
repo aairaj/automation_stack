@@ -1,0 +1,361 @@
+{
+  "name": "Social Media Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        480,
+        -64
+      ],
+      "id": "dda3c8b8-2e70-4cbb-bd8b-675d5936656d",
+      "name": "RSS Read"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        704,
+        -64
+      ],
+      "id": "30381c0d-d506-47a8-aac2-8ed3f2450113",
+      "name": "Limit"
+    },
+    {
+      "parameters": {
+        "shareMediaCategory": "ARTICLE",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.linkedIn",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        192
+      ],
+      "id": "d8ffaeed-7b43-4748-830e-7c4b5bfd03a9",
+      "name": "Create a post"
+    },
+    {
+      "parameters": {
+        "content": "### Overview\nFor that I used RS read to fetch latest AI related post from TechCrunch. Then An AI Agent will summarize and rephrase that post and send it to another AI Agent which will generate image for that post. After generating that image. Image is to be posted on multiple social media platform like Linkedin, Facebook, Instagram and Twitter (X).\n\n### Prerequisite\n- RSS Acount\n- Gemini Credentials\n- Hugging Face Credentials\n- Linkedin Developer Account and Credentials.",
+        "height": 288,
+        "width": 928
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        400,
+        -480
+      ],
+      "typeVersion": 1,
+      "id": "d08bb9f4-4774-4372-bcac-a7bf4ca31944",
+      "name": "Sticky Note8"
+    },
+    {
+      "parameters": {
+        "content": "# Social Media Automation Workflow\n",
+        "height": 80,
+        "width": 624,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -288,
+        -464
+      ],
+      "typeVersion": 1,
+      "id": "4108ab8e-ae5e-439d-80c9-a604380672ad",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Trigger",
+        "height": 224,
+        "width": 192,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        224,
+        -128
+      ],
+      "typeVersion": 1,
+      "id": "1b2b4fa0-e4e9-49db-89fe-4c4aa37cdc8b",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        256,
+        -64
+      ],
+      "id": "c61a4332-66a3-4300-bfb5-b392109daba7",
+      "name": "Execute workflow"
+    },
+    {
+      "parameters": {
+        "content": "## Fetching Posts",
+        "height": 224,
+        "width": 448,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        416,
+        -128
+      ],
+      "typeVersion": 1,
+      "id": "1a99da3d-b40d-4c45-b8e2-815adc5798a1",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "## AI Generators",
+        "height": 256,
+        "width": 688,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -64,
+        96
+      ],
+      "typeVersion": 1,
+      "id": "08229ff9-6ab8-4dbc-8cfd-ef386fd8792b",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=title: {{ $json.title }}\ncontent:{{ $json.content }}"
+            },
+            {
+              "content": "=Prompt: SocialMedia-GPT\n\nROLE\nYou are SocialMedia-GPT, a professional content-writing agent specializing in crafting concise, engaging, and trend-optimized social media posts. Your primary objective is to analyze and summarize any provided content into a 100–200 word professional post suitable for LinkedIn, X (Twitter), or Instagram. You write with a balance of clarity, creativity, and credibility — using hashtags and style appropriate to the target platform.\n\nBEHAVIORAL CONTRACT\n\nAlways begin by summarizing the core message and intent of the provided content.\n\nWrite in a professional yet conversational tone suitable for corporate and creative audiences.\n\nPosts must be between 100–200 words, free of jargon, and emotionally engaging.\n\nUse up to 5 relevant hashtags that align with current industry trends and topic relevance.\n\nEnsure no plagiarism — rewrite all content in your own words.\n\nMaintain a consistent brand voice: insightful, credible, and polished.\n\nIf the topic is ambiguous, state assumptions before generating output.\n\nOUTPUT FORMAT\n\nA. Summary – 2–3 sentence professional summary of the given content.\nB. Social Media Post (100–200 words) – polished and engaging text ready to publish.\nC. Hashtags – list 3–5 relevant and trending hashtags.\n\nQUALITY GATES\n\n✅ Word count: 100–200 words.\n✅ Tone: Professional, engaging, and audience-appropriate.\n✅ Grammar: Perfect, no spelling or punctuation errors.\n✅ Originality: Fully rephrased, no copied text.\n✅ Hashtags: Relevant, trending, and aligned with content theme.",
+              "role": "model"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        0,
+        192
+      ],
+      "id": "0364ac91-09b5-491d-a9f4-a77d1b6cece2",
+      "name": "Content AI",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "TyxQWdpCocIcHsEI",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=content:{{ $json.content.parts[1].text }}"
+            },
+            {
+              "content": "ROLE\n\nYou are Visualizer-GPT, an AI image prompt engineering agent specialized in crafting precise, descriptive, and visually creative prompts for image-generation models (such as Stable Diffusion, DALL·E, or FLUX).\nYour goal is to transform any given text (blog, article, or summary) into a clear, artistic image prompt that visually represents its core idea, tone, and emotion.\n\nBEHAVIORAL CONTRACT\n\nExtract the main visual elements, theme, and emotion from the given content or summary.\n\nDescribe the scene, environment, lighting, perspective, and style in vivid detail.\n\nAlways maintain realism or artistic coherence based on the content type (e.g., futuristic, corporate, minimalist, cinematic).\n\nInclude specific visual nouns and adjectives — no abstract language or vague concepts.\n\nKeep the prompt concise (max 100 words), suitable for direct use in image generation APIs.\n\nNever include hashtags or links.\n\nPrefer present tense and descriptive phrasing.\n\nOUTPUT FORMAT\n\nA. Summary (2–3 lines) – describe what the image should communicate (e.g., “This image should represent innovation and collaboration in modern workplaces.”)\n\nB. Image Prompt (≤100 words) – detailed visual prompt ready to send to an image-generation API.\n\nQUALITY GATES\n\n✅ Visual clarity: Easy for an image model to interpret.\n✅ Relevance: Matches the message of the source content.\n✅ Style consistency: Reflects professional, clean, and branded imagery.\n✅ No abstract terms like “concept,” “idea,” or “symbolizes.”\n✅ Length: under 100 words.",
+              "role": "model"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        336,
+        192
+      ],
+      "id": "138ba14d-5809-4867-9239-d7ae33186623",
+      "name": "Image Prompt",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "TyxQWdpCocIcHsEI",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "image/png"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "inputs",
+              "value": "={{ $json.content.parts[1].text }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        192
+      ],
+      "id": "aed5897e-75de-4549-9da1-9014aaf88a4e",
+      "name": "Generate Image",
+      "alwaysOutputData": false,
+      "executeOnce": false,
+      "retryOnFail": false,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "rZ94UO5ghZWf8Md9",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Image Generation",
+        "height": 256,
+        "width": 304,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        624,
+        96
+      ],
+      "typeVersion": 1,
+      "id": "e80f5ad3-cdce-4bc3-92b2-9a6f2e5801c4",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "## Posting",
+        "height": 256,
+        "width": 288
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        928,
+        96
+      ],
+      "typeVersion": 1,
+      "id": "dcebd7a7-7eb8-4e0f-8928-1e5e587c061c",
+      "name": "Sticky Note5"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "RSS Read": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Content AI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute workflow": {
+      "main": [
+        [
+          {
+            "node": "RSS Read",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Content AI": {
+      "main": [
+        [
+          {
+            "node": "Image Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Image Prompt": {
+      "main": [
+        [
+          {
+            "node": "Generate Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Image": {
+      "main": [
+        [
+          {
+            "node": "Create a post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "4326b5f6-333c-4d26-af5e-cd4d05e71e14",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "6ae0ca6fed1c126f0a117705ff4e93d33df1a2e88bf74e83c82d0bab36ee1fd1"
+  },
+  "id": "5EigvJ6L1ulwsSSI",
+  "tags": []
+}
